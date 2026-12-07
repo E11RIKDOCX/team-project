@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Тесты игры «Змейка»</title>
+  <style>
+    body { max-width: 760px; margin: 40px auto; font: 16px/1.5 Arial, sans-serif; }
+    .ok { color: #087830; } .fail { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Тесты логики «Змейки»</h1>
+  <div id="results"></div>
+  <script src="../src/game.js"></script>
+  <script>
+    var results = document.getElementById("results");
+    var passed = 0;
+    var failed = 0;
+
+    function test(name, action) {
+      try {
+        action();
+        passed++;
+        results.innerHTML += '<p class="ok">PASS: ' + name + '</p>';
+      } catch (error) {
+        failed++;
+        results.innerHTML += '<p class="fail">FAIL: ' + name + ' — ' + error.message + '</p>';
+      }
+    }
+    function assert(condition, message) {
+      if (!condition) throw new Error(message || "Условие ложно");
+    }
+
+    test("Начальная длина змейки равна 4", function () {
+      var game = new window.SnakeGame(function () { return 0.5; });
+      assert(game.snake.length === 4);
+    });
+    test("Змейка двигается вправо", function () {
+      var game = new window.SnakeGame(function () { return 0.5; });
+      var before = game.snake[0].x;
+      game.running = true;
+      assert(game.step());
+      assert(game.snake[0].x === before + 1);
+    });
+    test("Запрещён разворот на противоположное направление", function () {
+      var game = new window.SnakeGame(function () { return 0.5; });
+      assert(game.setDirection({x: -1, y: 0}) === false);
+    });
+    test("Граница поля считается столкновением", function () {
+      var game = new window.SnakeGame(function () { return 0.5; });
+      game.snake = [{x: 19, y: 10}];
+      game.direction = {x: 1, y: 0};
+      game.nextDirection = {x: 1, y: 0};
+      game.running = true;
+      assert(game.step() === false);
+      assert(game.running === false);
+    });
+    test("Съедание еды увеличивает длину и счёт", function () {
+      var game = new window.SnakeGame(function () { return 0.5; });
+      var head = game.snake[0];
+      game.food = {x: head.x + 1, y: head.y};
+      var length = game.snake.length;
+      game.running = true;
+      assert(game.step());
+      assert(game.score === 10);
+      assert(game.snake.length === length + 1);
+    });
+    test("Еда не появляется на змейке", function () {
+      var game = new window.SnakeGame(function () { return 0; });
+      assert(!game.snake.some(function (segment) {
+        return segment.x === game.food.x && segment.y === game.food.y;
+      }));
+    });
+
+    results.innerHTML += '<h2>Итого: ' + passed + ' успешно, ' + failed + ' с ошибками</h2>';
+  </script>
+</body>
+</html>

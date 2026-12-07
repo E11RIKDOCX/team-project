@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Змейка | Учебная практика</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Учебный проект</p>
+        <h1>Змейка</h1>
+      </div>
+      <div class="scores" aria-label="Результаты">
+        <div><span>Счёт</span><strong id="score">0</strong></div>
+        <div><span>Рекорд</span><strong id="best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="game-panel" aria-label="Игровое поле">
+      <canvas id="game" width="600" height="600" aria-label="Поле игры Змейка"></canvas>
+      <div id="overlay" class="overlay">
+        <p id="overlayTitle">Готовы играть?</p>
+        <button id="startButton" type="button">Начать игру</button>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <div class="desktop-help">Управление: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки</div>
+      <button id="pauseButton" type="button" disabled>Пауза</button>
+    </footer>
+
+    <div class="touch-controls" aria-label="Сенсорное управление">
+      <button type="button" data-direction="up" aria-label="Вверх">▲</button>
+      <button type="button" data-direction="left" aria-label="Влево">◀</button>
+      <button type="button" data-direction="down" aria-label="Вниз">▼</button>
+      <button type="button" data-direction="right" aria-label="Вправо">▶</button>
+    </div>
+  </main>
+  <script src="src/game.js"></script>
+</body>
+</html>
